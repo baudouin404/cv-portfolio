@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franck Baudouin — Ingénieur Full Stack & Designer Graphique</title>
+<meta name="description" content="PANDARE Franck Baudouin — Ingénieur en génie logiciel & Designer Graphique basé à Ouagadougou. Fondateur de NWAR COMPANY.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --black: #080808;
+    --dark: #111111;
+    --card: #161616;
+    --border: rgba(255,255,255,0.07);
+    --text: #E8E8E8;
+    --muted: #888888;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed; width: 10px; height: 10px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%; pointer-events: none;
+    z-index: 9998; transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100; padding: 28px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 60px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); font-size: 13px;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute;
+    bottom: -4px; left: 0; width: 0; height: 1px;
+    background: var(--gold); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--gold); color: var(--black) !important;
+    padding: 10px 24px; font-weight: 500 !important;
+    letter-spacing: 1.5px !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--black) !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 120px 60px 60px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 10% 80%, rgba(26,26,46,0.5) 0%, transparent 60%);
+  }
+
+  .hero-grain {
+    position: absolute; inset: 0; z-index: 1; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  .hero-line {
+    position: absolute; top: 0; bottom: 0; z-index: 1;
+    width: 1px; background: var(--border);
+  }
+  .hero-line:nth-child(1) { left: 60px; }
+  .hero-line:nth-child(2) { left: calc(60px + (100vw - 120px) / 3); }
+  .hero-line:nth-child(3) { left: calc(60px + (100vw - 120px) * 2 / 3); }
+  .hero-line:nth-child(4) { right: 60px; }
+
+  .hero-content { position: relative; z-index: 2; max-width: 1100px; }
+
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 11px; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero-label::before {
+    content: ''; width: 32px; height: 1px; background: var(--gold);
+  }
+
+  h1.hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.9; letter-spacing: 2px;
+    color: var(--white);
+    opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  h1.hero-name .accent { color: var(--gold); }
+  h1.hero-name .outline {
+    -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+    color: transparent;
+  }
+
+  .hero-tagline {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(16px, 2vw, 22px);
+    color: var(--muted); font-weight: 400;
+    margin-top: 24px; max-width: 560px; line-height: 1.6;
+    opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+  .hero-tagline strong { color: var(--text); font-weight: 700; }
+
+  .hero-actions {
+    display: flex; gap: 16px; margin-top: 52px; align-items: center;
+    opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    padding: 16px 36px; font-weight: 700;
+    font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    display: inline-block; position: relative; overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold-light); transform: translateX(-101%);
+    transition: transform 0.3s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    border: 1px solid var(--border); color: var(--muted);
+    padding: 16px 36px; font-weight: 400;
+    font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    display: inline-block; transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 60px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--muted); text-transform: uppercase;
+    opacity: 0; animation: fadeUp 0.8s ease 1s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease infinite;
+  }
+  @keyframes scrollLine {
+    0%,100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.4; transform: scaleY(0.6); }
+  }
+
+  .hero-badge {
+    position: absolute; right: 60px; bottom: 60px; z-index: 2;
+    width: 120px; height: 120px;
+    animation: rotateBadge 12s linear infinite;
+    opacity: 0; animation: fadeIn 1s ease 1.2s forwards, rotateBadge 12s linear 1.2s infinite;
+  }
+  @keyframes rotateBadge { to { transform: rotate(360deg); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .hero-stats {
+    position: absolute; right: 60px; top: 50%;
+    transform: translateY(-50%); z-index: 2;
+    display: flex; flex-direction: column; gap: 32px;
+    opacity: 0; animation: fadeUp 0.8s ease 1s forwards;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0; overflow: hidden;
+    background: var(--dark);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 24px;
+    padding: 0 48px; font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px; letter-spacing: 3px; color: var(--muted);
+    text-transform: uppercase; flex-shrink: 0;
+  }
+  .marquee-item .dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+
+
+
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); border-top: 1px solid var(--border);
+    padding: 60px;
+  }
+  .footer-inner {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px;
+    letter-spacing: 3px; color: var(--white); margin-bottom: 16px;
+    display: block;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 240px; }
+  .footer-socials { display: flex; gap: 12px; margin-top: 24px; }
+  .social-btn {
+    width: 36px; height: 36px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; color: var(--muted); font-size: 13px;
+    transition: all 0.3s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif; font-size: 13px;
+    font-weight: 700; letter-spacing: 2px;
+    color: var(--white); text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a { color: var(--muted); font-size: 13px; text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); margin-top: 48px; padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 12px; color: var(--muted); }
+  .footer-copy strong { color: var(--gold); }
+  .footer-built { font-size: 11px; letter-spacing: 1px; color: rgba(255,255,255,0.15); text-transform: uppercase; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* MOBILE NAV TOGGLE */
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+
+  @media (max-width: 900px) {
+    nav { padding: 24px 24px; }
+    nav.scrolled { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .nav-toggle { display: block; color: var(--white); font-size: 22px; }
+    #hero { padding: 100px 24px 60px; }
+    .hero-stats { display: none; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+    footer { padding: 40px 24px; }
+    .hero-line { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="fbaudouin-home.html" class="nav-logo">F<span>.</span>BAUDOUIN</a>
+  <ul class="nav-links">
+    <li><a href="about.html">À propos</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="nwar.html">NWAR</a></li>
+    <li><a href="collaborer.html" class="nav-cta">Collaborer</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-line"></div>
+  <div class="hero-line"></div>
+  <div class="hero-line"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-label">Ouagadougou, Burkina Faso · Disponible</div>
+    <h1 class="hero-name">
+      PANDARE<br>
+      <span class="accent">FRANCK</span><br>
+      <span class="outline">BAUDOUIN</span>
+    </h1>
+    <p class="hero-tagline">
+      <strong>Ingénieur Full Stack & Designer Graphique.</strong><br>
+      Je conçois des solutions numériques performantes, scalables et visuellement distinctives — du code à la charte graphique.
+    </p>
+    <div class="hero-actions">
+      <a href="portfolio.html" class="btn-primary"><span>Voir mon travail</span></a>
+      <a href="collaborer.html" class="btn-outline">Me contacter</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Ans d'exp.</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Projets</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-num">01</div>
+      <div class="stat-label">Prix PNUD</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Défiler
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Développement Web<span class="dot"></span></div>
+    <div class="marquee-item">Design Graphique<span class="dot"></span></div>
+    <div class="marquee-item">API SaaS · BaaS<span class="dot"></span></div>
+    <div class="marquee-item">React · Next.js<span class="dot"></span></div>
+    <div class="marquee-item">Laravel · Django<span class="dot"></span></div>
+    <div class="marquee-item">Branding · Identité Visuelle<span class="dot"></span></div>
+    <div class="marquee-item">PostgreSQL · MongoDB<span class="dot"></span></div>
+    <div class="marquee-item">UX / UI Design<span class="dot"></span></div>
+    <div class="marquee-item">Développement Web<span class="dot"></span></div>
+    <div class="marquee-item">Design Graphique<span class="dot"></span></div>
+    <div class="marquee-item">API SaaS · BaaS<span class="dot"></span></div>
+    <div class="marquee-item">React · Next.js<span class="dot"></span></div>
+    <div class="marquee-item">Laravel · Django<span class="dot"></span></div>
+    <div class="marquee-item">Branding · Identité Visuelle<span class="dot"></span></div>
+    <div class="marquee-item">PostgreSQL · MongoDB<span class="dot"></span></div>
+    <div class="marquee-item">UX / UI Design<span class="dot"></span></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">F<span>.</span>BAUDOUIN</span>
+      <p class="footer-tagline">Ingénieur Full Stack & Designer Graphique · Fondateur de NWAR COMPANY · Ouagadougou, BF.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" title="GitHub">GH</a>
+        <a href="#" class="social-btn" title="LinkedIn">LI</a>
+        <a href="#" class="social-btn" title="Behance">BE</a>
+        <a href="#" class="social-btn" title="Twitter/X">𝕏</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="fbaudouin-home.html">Accueil</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="nwar.html">NWAR</a></li>
+        <li><a href="collaborer.html">Collaborer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Projets</h4>
+      <ul class="footer-links">
+        <li><a href="#">API Bank</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">Open Source</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="mailto:baudouin.pandare@yahoo.com">baudouin.pandare@yahoo.com</a></li>
+        <li><a href="tel:+22662737222">+226 62 73 72 22</a></li>
+        <li><a href="tel:+22666772324">+226 66 77 23 24</a></li>
+        <li><a href="#">Ouagadougou, BF</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 <strong>PANDARE Franck Baudouin</strong> · fbaudouin.dev — Tous droits réservés.</p>
+    <p class="footer-built">Built by PANDA the CRAFT byACE · NWAR COMPANY</p>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
+      ring.style.borderColor = 'rgba(201,168,76,0.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.borderColor = 'rgba(201,168,76,0.5)';
+    });
+  });
+
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // PORTFOLIO FILTER
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const portfolioItems = document.querySelectorAll('.portfolio-item');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      portfolioItems.forEach(item => {
+        const cat = item.dataset.cat;
+        if (filter === 'all' || cat === filter) {
+          item.style.opacity = '1';
+          item.style.pointerEvents = 'auto';
+          item.style.transform = 'scale(1)';
+        } else {
+          item.style.opacity = '0.2';
+          item.style.pointerEvents = 'none';
+          item.style.transform = 'scale(0.98)';
+        }
+        item.style.transition = 'opacity 0.4s, transform 0.4s';
+      });
+    });
+  });
+
+  // SMOOTH ANCHOR SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const el = document.querySelector(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>

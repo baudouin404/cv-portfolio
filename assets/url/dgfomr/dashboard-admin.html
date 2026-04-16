@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGFOMR — Tableau de bord Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1B4D3E;
+    --green-mid: #2D6A4F;
+    --green-light: #40916C;
+    --gold: #D4860A;
+    --gold-light: #F4A261;
+    --cream: #FEFAE0;
+    --white: #FFFFFF;
+    --bg: #F5F7F5;
+    --text-dark: #1A1A1A;
+    --text-mid: #555;
+    --border: #E4EBE4;
+    --shadow: 0 4px 20px rgba(27,77,62,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito Sans', sans-serif; background: var(--bg); color: var(--text-dark); min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--green-deep);
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .topbar-logo {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .topbar-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .topbar-badge {
+    background: var(--gold);
+    color: var(--white);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    padding: 7px 16px;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.3);
+  }
+  .search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    width: 180px;
+  }
+  .search-box input::placeholder { color: rgba(255,255,255,0.4); }
+  .search-icon { color: rgba(255,255,255,0.5); font-size: 13px; }
+
+  /* User dropdown */
+  .user-menu { position: relative; }
+
+  .user-btn {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    box-shadow: 0 2px 8px rgba(212,134,10,0.4);
+    transition: all 0.2s;
+    position: relative;
+  }
+  .user-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; right: -2px;
+    width: 10px; height: 10px;
+    background: #4CAF50;
+    border-radius: 50%;
+    border: 2px solid var(--green-deep);
+  }
+  .user-btn:hover { transform: scale(1.05); }
+
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+    padding: 8px;
+    min-width: 200px;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 200;
+  }
+  .dropdown.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: all; }
+
+  .dropdown-header {
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 6px;
+  }
+  .dropdown-user-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-dark);
+  }
+  .dropdown-user-role {
+    font-size: 11px;
+    color: var(--text-mid);
+    margin-top: 2px;
+  }
+
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .dropdown-item:hover { background: var(--bg); }
+  .dropdown-item.danger { color: #E53E3E; }
+  .dropdown-item .di-icon { font-size: 15px; }
+
+  /* GOLD BAR */
+  .gold-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), transparent);
+  }
+
+  /* MAIN */
+  main {
+    flex: 1;
+    padding: 48px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .page-header {
+    margin-bottom: 40px;
+    animation: fadeDown 0.6s ease forwards;
+  }
+  .page-greeting {
+    font-size: 13px;
+    color: var(--green-light);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.1;
+  }
+
+  /* MODULES GRID */
+  .section-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 20px;
+    opacity: 0.6;
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .module-card {
+    background: var(--white);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: cardIn 0.6s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .module-card:nth-child(1) { animation-delay: 0.1s; }
+  .module-card:nth-child(2) { animation-delay: 0.2s; }
+  .module-card:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes cardIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .module-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(27,77,62,0.15);
+    border-color: rgba(45,106,79,0.3);
+  }
+
+  .module-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .module-img-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    position: relative;
+  }
+
+  .module-img-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+  }
+
+  .module-img-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(27,77,62,0.6), transparent);
+  }
+
+  .module-body { padding: 20px 22px 22px; }
+
+  .module-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    transition: color 0.2s;
+  }
+  .module-card:hover .module-name { color: var(--green-mid); }
+
+  .module-desc {
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .module-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .module-stats {
+    font-size: 11px;
+    color: var(--text-mid);
+  }
+
+  .module-arrow {
+    width: 28px; height: 28px;
+    background: var(--bg);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+  .module-card:hover .module-arrow {
+    background: var(--green-mid);
+    color: white;
+    transform: translateX(2px);
+  }
+
+  /* QUICK STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+    animation: fadeDown 0.5s ease 0.1s both;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .stat-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .stat-icon.green { background: rgba(45,106,79,0.1); }
+  .stat-icon.gold { background: rgba(212,134,10,0.1); }
+  .stat-icon.blue { background: rgba(49,130,206,0.1); }
+  .stat-value { font-size: 24px; font-weight: 800; color: var(--text-dark); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--text-mid); margin-top: 3px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-deep);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 16px;
+    font-size: 12px;
+  }
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">🌿</div>
+    <div>
+      <div class="topbar-brand">DGFOMR</div>
+    </div>
+    <div class="topbar-badge">Admin</div>
+  </div>
+  <div class="topbar-right">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Rechercher...">
+    </div>
+    <div class="user-menu">
+      <button class="user-btn" onclick="toggleDropdown()" title="Mon compte">👤</button>
+      <div class="dropdown" id="userDropdown">
+        <div class="dropdown-header">
+          <div class="dropdown-user-name">Administrateur</div>
+          <div class="dropdown-user-role">Accès complet</div>
+        </div>
+        <a href="#" class="dropdown-item">
+          <span class="di-icon">👥</span> Utilisateurs
+        </a>
+        <a href="#" class="dropdown-item">
+          <span class="di-icon">🔒</span> Changer mot de passe
+        </a>
+        <a href="login.html" class="dropdown-item danger">
+          <span class="di-icon">↩️</span> Déconnexion
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="gold-bar"></div>
+
+<!-- MAIN -->
+<main>
+  <div class="page-header">
+    <div class="page-greeting">🌱 Espace administrateur</div>
+    <div class="page-title">Tableau de bord</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon green">🏠</div>
+      <div>
+        <div class="stat-value">3</div>
+        <div class="stat-label">Modules actifs</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon gold">👥</div>
+      <div>
+        <div class="stat-value">12</div>
+        <div class="stat-label">Utilisateurs enregistrés</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue">📋</div>
+      <div>
+        <div class="stat-value">248</div>
+        <div class="stat-label">Entrées totales</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modules -->
+  <div class="section-label">Accès aux modules</div>
+  <div class="modules-grid">
+
+    <a class="module-card" href="#">
+      <div class="module-img">
+        <div class="module-img-inner" style="background: linear-gradient(135deg, #1B6CA8, #134F7A);">
+          🎓
+          <div class="module-img-overlay"></div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-name">Gestion de la formation</div>
+        <div class="module-desc">Suivi des programmes de formation, sessions et participants du monde rural.</div>
+        <div class="module-footer">
+          <span class="module-stats">📊 36 sessions</span>
+          <span class="module-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="module-card" href="#">
+      <div class="module-img">
+        <div class="module-img-inner" style="background: linear-gradient(135deg, #5C8A3C, #3A6B22);">
+          🌾
+          <div class="module-img-overlay"></div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-name">Gestion du foncier rural</div>
+        <div class="module-desc">Registre des terres, titres fonciers et cartographie des parcelles agricoles.</div>
+        <div class="module-footer">
+          <span class="module-stats">📊 142 parcelles</span>
+          <span class="module-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="module-card" href="gestion-opa.html">
+      <div class="module-img">
+        <div class="module-img-inner" style="background: linear-gradient(135deg, #D4860A, #A8600A);">
+          🤝
+          <div class="module-img-overlay"></div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-name">Gestion des OPA</div>
+        <div class="module-desc">Organisations professionnelles agricoles, chambres régionales et filières.</div>
+        <div class="module-footer">
+          <span class="module-stats">📊 70 organisations</span>
+          <span class="module-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <a href="#">Copyright © 2019-2020 DGFOMR</a>. All rights reserved.
+</footer>
+
+<script>
+  function toggleDropdown() {
+    document.getElementById('userDropdown').classList.toggle('open');
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.user-menu')) {
+      document.getElementById('userDropdown').classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

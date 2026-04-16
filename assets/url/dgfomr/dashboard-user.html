@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGFOMR — Mon espace</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1B4D3E;
+    --green-mid: #2D6A4F;
+    --green-light: #40916C;
+    --gold: #D4860A;
+    --gold-light: #F4A261;
+    --white: #FFFFFF;
+    --bg: #F5F7F5;
+    --text-dark: #1A1A1A;
+    --text-mid: #555;
+    --border: #E4EBE4;
+    --shadow: 0 4px 20px rgba(27,77,62,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito Sans', sans-serif; background: var(--bg); color: var(--text-dark); min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--green-deep);
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+
+  .topbar-left { display: flex; align-items: center; gap: 14px; }
+
+  .topbar-logo {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .topbar-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 700; color: var(--white);
+  }
+
+  .topbar-badge {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.75);
+    font-size: 9px; font-weight: 800;
+    letter-spacing: 0.1em; padding: 2px 8px;
+    border-radius: 20px; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .topbar-right { display: flex; align-items: center; gap: 14px; }
+
+  .search-box {
+    display: flex; align-items: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    padding: 7px 16px; gap: 8px;
+  }
+  .search-box input {
+    background: transparent; border: none; outline: none;
+    color: var(--white); font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px; width: 160px;
+  }
+  .search-box input::placeholder { color: rgba(255,255,255,0.35); }
+
+  /* User dropdown */
+  .user-menu { position: relative; }
+
+  .user-btn {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .user-btn::after {
+    content: '';
+    position: absolute; bottom: -2px; right: -2px;
+    width: 10px; height: 10px;
+    background: #4CAF50; border-radius: 50%;
+    border: 2px solid var(--green-deep);
+  }
+  .user-btn:hover { background: rgba(255,255,255,0.22); }
+
+  .dropdown {
+    position: absolute; top: calc(100% + 12px); right: 0;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+    padding: 8px; min-width: 200px;
+    opacity: 0; transform: translateY(-8px) scale(0.97);
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none; z-index: 200;
+  }
+  .dropdown.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: all; }
+
+  .dropdown-header {
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--border); margin-bottom: 6px;
+  }
+  .dropdown-user-name { font-weight: 700; font-size: 13px; color: var(--text-dark); }
+  .dropdown-user-role { font-size: 11px; color: var(--text-mid); margin-top: 2px; }
+
+  .dropdown-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 8px;
+    font-size: 13px; color: var(--text-dark);
+    text-decoration: none; transition: background 0.15s; cursor: pointer;
+  }
+  .dropdown-item:hover { background: var(--bg); }
+  .dropdown-item.danger { color: #E53E3E; }
+  .di-icon { font-size: 15px; }
+
+  /* GOLD BAR */
+  .gold-bar { height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light), transparent); }
+
+  /* MAIN */
+  main { flex: 1; padding: 48px 40px; max-width: 900px; margin: 0 auto; width: 100%; }
+
+  .page-header { margin-bottom: 40px; animation: fadeDown 0.5s ease; }
+  .page-greeting { font-size: 13px; color: var(--green-light); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .page-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; color: var(--text-dark); line-height: 1.1; }
+
+  /* ACCESS NOTICE */
+  .access-notice {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: rgba(212,134,10,0.06);
+    border: 1px solid rgba(212,134,10,0.2);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    font-size: 13px;
+    color: var(--text-mid);
+    animation: fadeDown 0.5s ease 0.05s both;
+  }
+  .access-notice-icon { font-size: 20px; }
+  .access-notice strong { color: var(--text-dark); }
+
+  /* MODULE */
+  .section-label { font-size: 11px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 20px; opacity: 0.6; }
+
+  .module-card {
+    background: var(--white);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    text-decoration: none; color: inherit;
+    display: flex;
+    max-width: 360px;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: cardIn 0.6s ease 0.15s both;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+  .module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(27,77,62,0.15);
+    border-color: rgba(45,106,79,0.3);
+  }
+
+  .module-img-side {
+    width: 100px; flex-shrink: 0;
+    background: linear-gradient(160deg, var(--gold), #A8600A);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+  }
+
+  .module-body { padding: 20px 20px; display: flex; flex-direction: column; justify-content: center; }
+
+  .module-name { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+  .module-card:hover .module-name { color: var(--green-mid); }
+
+  .module-desc { font-size: 12px; color: var(--text-mid); line-height: 1.5; }
+
+  .module-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 12px; font-size: 12px; font-weight: 700;
+    color: var(--green-mid); text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .module-card:hover .module-cta { gap: 10px; }
+
+  /* LOCKED MODULES */
+  .locked-section { margin-top: 40px; animation: fadeDown 0.5s ease 0.2s both; }
+  .locked-label { font-size: 11px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 16px; opacity: 0.5; }
+
+  .locked-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+
+  .locked-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px dashed rgba(0,0,0,0.1);
+    opacity: 0.45;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .locked-icon { font-size: 20px; }
+  .locked-name { font-size: 13px; font-weight: 600; color: var(--text-mid); }
+  .locked-tag { font-size: 10px; color: #AAA; margin-top: 2px; }
+
+  /* FOOTER */
+  footer { background: var(--green-deep); color: rgba(255,255,255,0.5); text-align: center; padding: 16px; font-size: 12px; }
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">🌿</div>
+    <div class="topbar-brand">DGFOMR</div>
+    <div class="topbar-badge">Utilisateur</div>
+  </div>
+  <div class="topbar-right">
+    <div class="search-box">
+      <span style="color:rgba(255,255,255,0.4)">🔍</span>
+      <input type="text" placeholder="Rechercher...">
+    </div>
+    <div class="user-menu">
+      <button class="user-btn" onclick="toggleDropdown()" title="Mon compte">👤</button>
+      <div class="dropdown" id="userDropdown">
+        <div class="dropdown-header">
+          <div class="dropdown-user-name">Saidou Konaté</div>
+          <div class="dropdown-user-role">Accès limité</div>
+        </div>
+        <a href="#" class="dropdown-item">
+          <span class="di-icon">🔒</span> Changer mot de passe
+        </a>
+        <a href="login.html" class="dropdown-item danger">
+          <span class="di-icon">↩️</span> Déconnexion
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="gold-bar"></div>
+
+<!-- MAIN -->
+<main>
+  <div class="page-header">
+    <div class="page-greeting">🌱 Espace utilisateur</div>
+    <div class="page-title">Bienvenue, Saidou</div>
+  </div>
+
+  <div class="access-notice">
+    <div class="access-notice-icon">ℹ️</div>
+    <div>
+      <strong>Accès restreint.</strong> Vous disposez d'un accès limité à certains modules. Pour obtenir des droits supplémentaires, veuillez contacter un administrateur.
+    </div>
+  </div>
+
+  <div class="section-label">Module accessible</div>
+  <a class="module-card" href="gestion-opa.html">
+    <div class="module-img-side">🤝</div>
+    <div class="module-body">
+      <div class="module-name">Gestion des OPA</div>
+      <div class="module-desc">Organisations professionnelles agricoles, chambres régionales et filières.</div>
+      <span class="module-cta">Accéder →</span>
+    </div>
+  </a>
+
+  <!-- Locked modules -->
+  <div class="locked-section">
+    <div class="locked-label">Modules non disponibles</div>
+    <div class="locked-grid">
+      <div class="locked-card">
+        <div class="locked-icon">🎓</div>
+        <div>
+          <div class="locked-name">Gestion de la formation</div>
+          <div class="locked-tag">🔒 Accès restreint</div>
+        </div>
+      </div>
+      <div class="locked-card">
+        <div class="locked-icon">🌾</div>
+        <div>
+          <div class="locked-name">Gestion du foncier rural</div>
+          <div class="locked-tag">🔒 Accès restreint</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="#">Copyright © 2019-2020 DGFOMR</a>. All rights reserved.
+</footer>
+
+<script>
+  function toggleDropdown() {
+    document.getElementById('userDropdown').classList.toggle('open');
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.user-menu')) {
+      document.getElementById('userDropdown').classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGFOMR — Connexion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1B4D3E;
+    --green-mid: #2D6A4F;
+    --green-light: #40916C;
+    --gold: #D4860A;
+    --gold-light: #F4A261;
+    --cream: #FEFAE0;
+    --white: #FFFFFF;
+    --text-dark: #1A1A1A;
+    --text-mid: #4A4A4A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--green-deep);
+    position: relative;
+  }
+
+  /* Animated background */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(64,145,108,0.5) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(212,134,10,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, #0D2E24 0%, #1B4D3E 100%);
+  }
+
+  .bg-lines {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(64,145,108,0.07) 60px,
+        rgba(64,145,108,0.07) 61px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(64,145,108,0.07) 60px,
+        rgba(64,145,108,0.07) 61px
+      );
+  }
+
+  /* Floating blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+    animation: float 8s ease-in-out infinite;
+    z-index: 1;
+  }
+  .blob-1 { width: 400px; height: 400px; background: var(--green-light); top: -100px; left: -100px; animation-delay: 0s; }
+  .blob-2 { width: 300px; height: 300px; background: var(--gold); bottom: -50px; right: 10%; animation-delay: -3s; }
+  .blob-3 { width: 200px; height: 200px; background: var(--green-mid); top: 40%; right: -60px; animation-delay: -5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  /* Card */
+  .card-wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: stretch;
+    width: 860px;
+    max-width: 95vw;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+    animation: slideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  @keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Left panel */
+  .card-left {
+    flex: 1;
+    background: linear-gradient(160deg, var(--green-mid) 0%, var(--green-deep) 100%);
+    padding: 56px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .brand-area { position: relative; }
+
+  .logo-circle {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    font-size: 28px;
+  }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .card-left-footer {
+    position: relative;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+  }
+
+  .modules-title {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 14px;
+  }
+
+  .module-chip {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    margin: 3px 3px 3px 0;
+  }
+
+  .gold-accent {
+    position: absolute;
+    top: 0; right: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--gold), var(--gold-light));
+  }
+
+  /* Right panel */
+  .card-right {
+    width: 380px;
+    background: var(--white);
+    padding: 56px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .login-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .login-sub {
+    font-size: 13px;
+    color: var(--text-mid);
+    margin-bottom: 36px;
+    opacity: 0.7;
+  }
+
+  .field-group { margin-bottom: 18px; }
+
+  .field-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+    margin-bottom: 8px;
+  }
+
+  .field-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .field-input {
+    width: 100%;
+    padding: 13px 44px 13px 16px;
+    border: 1.5px solid #E0E0E0;
+    border-radius: 10px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text-dark);
+    background: #FAFAFA;
+    transition: all 0.2s ease;
+    outline: none;
+  }
+
+  .field-input:focus {
+    border-color: var(--green-mid);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(45,106,79,0.1);
+  }
+
+  .field-icon {
+    position: absolute;
+    right: 14px;
+    font-size: 16px;
+    color: #AAAAAA;
+    pointer-events: none;
+  }
+
+  .field-input:focus + .field-icon { color: var(--green-mid); }
+
+  .options-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-mid);
+    cursor: pointer;
+  }
+
+  .checkbox-label input { accent-color: var(--green-mid); width: 14px; height: 14px; }
+
+  .forgot-link {
+    font-size: 13px;
+    color: var(--green-mid);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .forgot-link:hover { color: var(--gold); }
+
+  .btn-login {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-login::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-login:hover::after { opacity: 1; }
+  .btn-login span { position: relative; z-index: 1; }
+  .btn-login:active { transform: scale(0.98); }
+
+  .copyright {
+    margin-top: 32px;
+    font-size: 11px;
+    color: #AAAAAA;
+    text-align: center;
+  }
+
+  @media (max-width: 700px) {
+    .card-left { display: none; }
+    .card-right { width: 100%; padding: 40px 28px; }
+    .card-wrapper { width: 380px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bg-lines"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="card-wrapper">
+  <!-- Left panel -->
+  <div class="card-left">
+    <div class="brand-area">
+      <div class="logo-circle">🌿</div>
+      <div class="brand-name">DGFOMR</div>
+      <div class="brand-sub">Direction Générale du Foncier, de l'Orientation et des Organisations du Monde Rural</div>
+    </div>
+    <div class="card-left-footer">
+      <div class="modules-title">Modules disponibles</div>
+      <span class="module-chip">Gestion de la formation</span>
+      <span class="module-chip">Foncier rural</span>
+      <span class="module-chip">Gestion des OPA</span>
+    </div>
+    <div class="gold-accent"></div>
+  </div>
+
+  <!-- Right panel -->
+  <div class="card-right">
+    <div class="login-title">Bienvenue</div>
+    <div class="login-sub">Connectez-vous à votre espace</div>
+
+    <div class="field-group">
+      <label class="field-label" for="username">Nom d'utilisateur</label>
+      <div class="field-wrapper">
+        <input class="field-input" type="text" id="username" placeholder="Entrez votre identifiant">
+        <span class="field-icon">👤</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="password">Mot de passe</label>
+      <div class="field-wrapper">
+        <input class="field-input" type="password" id="password" placeholder="••••••••">
+        <span class="field-icon">🔑</span>
+      </div>
+    </div>
+
+    <div class="options-row">
+      <label class="checkbox-label">
+        <input type="checkbox"> Se souvenir de moi
+      </label>
+      <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+    </div>
+
+    <button class="btn-login" onclick="handleLogin()">
+      <span>Connexion</span>
+    </button>
+
+    <div class="copyright">Copyright © 2019-2020 DGFOMR. All rights reserved.</div>
+  </div>
+</div>
+
+<script>
+function handleLogin() {
+  const btn = document.querySelector('.btn-login');
+  btn.querySelector('span').textContent = 'Connexion...';
+  btn.style.opacity = '0.8';
+  setTimeout(() => {
+    window.location.href = 'dashboard-admin.html';
+  }, 900);
+}
+
+document.querySelector('.field-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleLogin();
+});
+</script>
+</body>
+</html>

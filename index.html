@@ -15,7 +15,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Outfit:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/form.css" />
+
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
 
     <style></style>
   </head>
@@ -23,17 +25,66 @@
     <div class="layout">
       <!-- TOP BAR -->
       <div class="topbar">
-        <div class="topbar-logo">fb<span>.</span>codes</div>
+        <!-- Switcher CV ↔ Portfolio -->
+        <div class="page-switcher">
+          <a href="index.html" class="switcher-btn active">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path d="M9 12h6M9 16h6M9 8h4" />
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+            </svg>
+            CV
+          </a>
+          <div class="switcher-sep"></div>
+          <a href="portfolio.html" class="switcher-btn">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            Portfolio
+          </a>
+        </div>
         <div class="topbar-right">
           <div class="topbar-status">
             <div class="status-dot"></div>
             disponible pour missions
           </div>
+          <div class="theme-toggle">
+            <button class="toggle-btn active" id="btn-dark" title="Mode sombre">
+              🌙
+            </button>
+            <button class="toggle-btn" id="btn-light" title="Mode clair">
+              ☀️
+            </button>
+          </div>
+        </div>
+        <!--        
+        <div class="topbar-right">
+          <div class="topbar-status">
+            <div class="status-dot"></div>
+            disponible pour missions
+          </div>
+
           <button
             class="theme-toggle"
             id="theme-btn"
             aria-label="Toggle Dark/Light Mode"
-          >
+            >
             <svg
               id="moon-icon"
               viewBox="0 0 24 24"
@@ -59,6 +110,7 @@
             </svg>
           </button>
         </div>
+-->
       </div>
 
       <!-- HERO -->
@@ -301,7 +353,6 @@
                 <img
                   src="assets/img/logos/javascript.svg"
                   alt="JavaScript"
-                  class="invert-in-light"
                 /><span>JavaScript</span>
               </div>
               <div class="skill-card">
@@ -659,8 +710,7 @@
                 BOUDA Roland
               </div>
               <div class="project-desc" style="margin-bottom: 0">
-                PDG de GENiUS Informatique<br />Contact :
-                <a href="tel:+22654934573">+226 54 93 45 73</a>
+                PDG de GENiUS Informatique<br />Contact : +226 54 93 45 73
               </div>
             </div>
           </div>
@@ -670,8 +720,8 @@
                 N’CHO Huberson Koyo
               </div>
               <div class="project-desc" style="margin-bottom: 0">
-                Superviseur Tech., PREMIUM COMPANY<br />Contact :
-                <a href="tel:+22654332937">+226 54 33 29 37</a>
+                Superviseur Tech., PREMIUM COMPANY<br />Contact : +226 54 33 29
+                37
               </div>
             </div>
           </div>
@@ -681,8 +731,8 @@
                 TOE Abel Ghislain
               </div>
               <div class="project-desc" style="margin-bottom: 0">
-                PDG de E-FINITY (Côte d’Ivoire)<br />Contact :
-                <a href="tel:+2250758558156">+225 07 58 55 81 56</a>
+                PDG de E-FINITY (Côte d’Ivoire)<br />Contact : +225 07 58 55 81
+                56
               </div>
             </div>
           </div>
