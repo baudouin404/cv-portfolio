@@ -67,6 +67,7 @@ updateVisibleItems();
 
 // ─── MODAL ───────────────────────────────
 const backdrop   = document.getElementById('modal-backdrop');
+const modalWindow= document.querySelector('.modal');
 const modalTitle = document.getElementById('modal-title');
 const modalSub   = document.getElementById('modal-subtitle');
 const modalBody  = document.getElementById('modal-body');
@@ -103,6 +104,7 @@ function openModal(item) {
   btnNewTab.style.display = 'none';
 
   if (type === 'web') {
+    modalWindow.classList.add('modal-large');
     // Mode site web — barre navigateur + iframe
     modalBody.className = 'modal-body mode-web';
     iframeBar.style.display = 'flex';
@@ -131,6 +133,7 @@ function openModal(item) {
         </div>`;
     }
   } else {
+    modalWindow.classList.remove('modal-large');
     // Mode image
     modalBody.className = 'modal-body mode-image';
     if (src) {

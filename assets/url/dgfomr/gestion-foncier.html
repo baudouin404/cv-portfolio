@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGFOMR — Gestion du Foncier Rural</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1B4D3E;
+    --green-mid: #2D6A4F;
+    --green-light: #40916C;
+    --gold: #D4860A;
+    --gold-light: #F4A261;
+    --white: #FFFFFF;
+    --bg: #F5F7F5;
+    --text-dark: #1A1A1A;
+    --text-mid: #555;
+    --border: #E4EBE4;
+    --shadow: 0 4px 20px rgba(27,77,62,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito Sans', sans-serif; background: var(--bg); color: var(--text-dark); min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* ===== MODULE NAVBAR ===== */
+  .module-nav {
+    background: linear-gradient(90deg, var(--green-mid), var(--green-deep));
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+
+  .nav-back {
+    display: flex; align-items: center; gap: 6px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    margin-right: 8px;
+  }
+  .nav-back:hover { background: rgba(255,255,255,0.1); color: white; }
+
+  .nav-divider { width: 1px; height: 24px; background: rgba(255,255,255,0.15); margin: 0 8px; }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.85);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,0.15); color: white; }
+  .nav-btn .chevron { font-size: 10px; transition: transform 0.2s; }
+  .nav-btn.active .chevron { transform: rotate(180deg); }
+  .nav-btn .nav-icon { font-size: 15px; }
+
+  /* Dropdown */
+  .nav-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+    padding: 8px;
+    min-width: 200px;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 200;
+  }
+  .nav-dropdown.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+
+  .nd-section-title {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    padding: 6px 10px 4px;
+    opacity: 0.5;
+  }
+
+  .nd-item {
+    display: block;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: var(--text-dark);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .nd-item:hover { background: var(--bg); color: var(--green-mid); }
+
+  /* ===== GOLD BAR ===== */
+  .gold-bar { height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light), transparent); }
+
+  /* ===== BREADCRUMB ===== */
+  .breadcrumb {
+    padding: 14px 32px;
+    font-size: 12px;
+    color: var(--text-mid);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+  }
+  .breadcrumb a { color: var(--green-mid); text-decoration: none; font-weight: 600; }
+  .breadcrumb a:hover { color: var(--gold); }
+  .bc-sep { color: #CCC; }
+
+  /* ===== CONTENT ===== */
+  .content { flex: 1; padding: 32px; max-width: 1200px; width: 100%; margin: 0 auto; }
+
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .page-title-wrap {}
+  .page-sub { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-light); margin-bottom: 4px; }
+  .page-title { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; color: var(--text-dark); }
+
+  .btn-add {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--green-mid);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(45,106,79,0.3);
+  }
+  .btn-add:hover { background: var(--green-deep); transform: translateY(-1px); }
+
+  /* ===== TABLE CARD ===== */
+  .table-card {
+    background: var(--white);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: fadeIn 0.5s ease 0.1s both;
+  }
+
+  .table-toolbar {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table-info { font-size: 13px; color: var(--text-mid); }
+  .table-info strong { color: var(--text-dark); }
+
+  .table-search {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+  }
+  .table-search input {
+    background: transparent; border: none; outline: none;
+    font-family: 'Nunito Sans', sans-serif; font-size: 13px;
+    width: 200px; color: var(--text-dark);
+  }
+  .table-search input::placeholder { color: #AAA; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; }
+
+  .data-table thead { background: var(--green-deep); }
+  .data-table thead th {
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+  }
+  .data-table thead th:first-child { border-radius: 0; }
+
+  .th-sort { cursor: pointer; display: flex; align-items: center; gap: 4px; user-select: none; }
+  .th-sort:hover { color: white; }
+  .sort-icon { opacity: 0.5; font-size: 9px; }
+
+  .data-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr:hover { background: rgba(45,106,79,0.04); }
+
+  .data-table tbody td {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text-dark);
+    vertical-align: middle;
+  }
+
+  .td-commune {
+    font-weight: 700;
+    color: var(--green-deep);
+  }
+
+  .td-badge {
+    display: inline-block;
+    background: rgba(45,106,79,0.08);
+    color: var(--green-mid);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Action buttons */
+  .actions { display: flex; align-items: center; gap: 6px; }
+  .btn-action {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+  .btn-edit { background: rgba(49,130,206,0.1); color: #3182CE; }
+  .btn-edit:hover { background: #3182CE; color: white; }
+  .btn-delete { background: rgba(229,62,62,0.1); color: #E53E3E; }
+  .btn-delete:hover { background: #E53E3E; color: white; }
+  .btn-view { background: rgba(212,134,10,0.1); color: var(--gold); }
+  .btn-view:hover { background: var(--gold); color: white; }
+
+  /* PAGINATION */
+  .table-footer {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-mid);
+  }
+
+  .pagination { display: flex; gap: 4px; }
+  .page-btn {
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 600;
+    color: var(--text-mid);
+    transition: all 0.15s;
+  }
+  .page-btn:hover { border-color: var(--green-mid); color: var(--green-mid); }
+  .page-btn.active { background: var(--green-mid); color: white; border-color: var(--green-mid); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 500;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: white;
+    border-radius: 18px;
+    width: 520px;
+    max-width: 95vw;
+    padding: 32px;
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+  }
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; }
+  .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-mid); width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .modal-close:hover { background: var(--bg); }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-col-full { grid-column: 1 / -1; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-deep); }
+  .form-input {
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(45,106,79,0.1); }
+
+  .modal-footer { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .btn-cancel { padding: 10px 20px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-family: 'Nunito Sans', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-save { padding: 10px 24px; background: var(--green-mid); color: white; border: none; border-radius: 8px; font-family: 'Nunito Sans', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-save:hover { background: var(--green-deep); }
+
+  /* FOOTER */
+  footer { background: var(--green-deep); color: rgba(255,255,255,0.5); text-align: center; padding: 14px; font-size: 12px; margin-top: auto; }
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- MODULE NAV -->
+<nav class="module-nav">
+  <a href="dashboard-admin.html" class="nav-back">← Accueil</a>
+  <div class="nav-divider"></div>
+
+  <!-- Paramètres -->
+  <div class="nav-item">
+    <button class="nav-btn" onclick="toggleNav('params')">
+      <span class="nav-icon">⚙️</span> Paramètres <span class="chevron">▾</span>
+    </button>
+    <div class="nav-dropdown" id="dropdown-params">
+      <div class="nd-section-title">Référentiels</div>
+      <a href="#" class="nd-item">Formes Juridiques</a>
+      <a href="#" class="nd-item">Activités des organes</a>
+      <a href="#" class="nd-item">Filières</a>
+      <a href="#" class="nd-item">Maillons</a>
+      <a href="#" class="nd-item">Secteurs d'activité</a>
+      <a href="#" class="nd-item">Types Organisations</a>
+      <div class="nd-section-title">Géographie</div>
+      <a href="#" class="nd-item">Régions</a>
+      <a href="#" class="nd-item">Provinces</a>
+      <a href="#" class="nd-item">Communes</a>
+    </div>
+  </div>
+
+  <!-- Identification OPA -->
+  <div class="nav-item">
+    <button class="nav-btn" onclick="toggleNav('ident')">
+      <span class="nav-icon">🎓</span> Identification OPA <span class="chevron">▾</span>
+    </button>
+    <div class="nav-dropdown" id="dropdown-ident">
+      <a href="#" class="nd-item">Terrains et Parcelles</a>
+      <a href="#" class="nd-item">Unions Régionales</a>
+      <a href="#" class="nd-item">Fédérations</a>
+      <a href="#" class="nd-item">Coopératives</a>
+      <a href="#" class="nd-item">Groupements</a>
+    </div>
+  </div>
+
+  <!-- Gestions -->
+  <div class="nav-item">
+    <button class="nav-btn" onclick="toggleNav('gestions')">
+      <span class="nav-icon">🏠</span> Gestions <span class="chevron">▾</span>
+    </button>
+    <div class="nav-dropdown" id="dropdown-gestions">
+      <a href="#" class="nd-item">Membres</a>
+      <a href="#" class="nd-item">Cotisations</a>
+      <a href="#" class="nd-item">Assemblées</a>
+      <a href="#" class="nd-item">Rapports d'activité</a>
+    </div>
+  </div>
+
+  <!-- Statistiques -->
+  <div class="nav-item">
+    <button class="nav-btn" onclick="toggleNav('stats')">
+      <span class="nav-icon">📊</span> Statistiques <span class="chevron">▾</span>
+    </button>
+    <div class="nav-dropdown" id="dropdown-stats">
+      <a href="#" class="nd-item">Tableaux de bord</a>
+      <a href="#" class="nd-item">Rapports périodiques</a>
+      <a href="#" class="nd-item">Export données</a>
+    </div>
+  </div>
+</nav>
+<div class="gold-bar"></div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="dashboard-admin.html">🏠 Accueil</a>
+  <span class="bc-sep">/</span>
+  <a href="#">Gestion du Foncier Rural</a>
+  <span class="bc-sep">/</span>
+  <span>Terrains et Parcelles</span>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+  <div class="page-header">
+    <div class="page-title-wrap">
+      <div class="page-sub">Identification OPA</div>
+      <div class="page-title">Terrains et Parcelles</div>
+    </div>
+    <button class="btn-add" onclick="openModal()">
+      ＋ Nouvelle entrée
+    </button>
+  </div>
+
+  <div class="table-card">
+    <div class="table-toolbar">
+      <div class="table-info">Affichage de <strong>1 à 5</strong> sur <strong>5 entrées</strong></div>
+      <div class="table-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Rechercher..." id="searchInput" oninput="filterTable()">
+      </div>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table class="data-table" id="dataTable">
+        <thead>
+          <tr>
+            <th><div class="th-sort">Communes <span class="sort-icon">⇅</span></div></th>
+            <th><div class="th-sort">Propriétaire / Structure <span class="sort-icon">⇅</span></div></th>
+            <th><div class="th-sort">Téléphone <span class="sort-icon">⇅</span></div></th>
+            <th><div class="th-sort">E-mail <span class="sort-icon">⇅</span></div></th>
+            <th><div class="th-sort">Boîte postale <span class="sort-icon">⇅</span></div></th>
+            <th><div class="th-sort">Longitude <span class="sort-icon">⇅</span></div></th>
+            <th><div class="th-sort">Latitude <span class="sort-icon">⇅</span></div></th>
+            <th><div class="th-sort">Site Web <span class="sort-icon">⇅</span></div></th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr>
+            <td class="td-commune">Bale</td>
+            <td><span class="td-badge">Groupement NAAM</span></td>
+            <td>61 72 72 72</td>
+            <td>c@gmail.com</td>
+            <td>13BP201Ouaga2000</td>
+            <td>12.875694</td>
+            <td>1.78923</td>
+            <td><a href="#" style="color: var(--green-mid);">bn.com</a></td>
+            <td><div class="actions">
+              <button class="btn-action btn-edit" title="Modifier" onclick="openModal('edit')">✏️</button>
+              <button class="btn-action btn-delete" title="Supprimer" onclick="confirmDelete(this)">🗑️</button>
+              <button class="btn-action btn-view" title="Voir">👁️</button>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-commune">Koula</td>
+            <td><span class="td-badge">Coopérative Faso</span></td>
+            <td>65 00 00 00</td>
+            <td>lo@gmail.com</td>
+            <td>11 BP08 OUAGA 01</td>
+            <td>12.875694</td>
+            <td>1.52698</td>
+            <td><a href="#" style="color: var(--green-mid);">Liz.com</a></td>
+            <td><div class="actions">
+              <button class="btn-action btn-edit" title="Modifier" onclick="openModal('edit')">✏️</button>
+              <button class="btn-action btn-delete" title="Supprimer" onclick="confirmDelete(this)">🗑️</button>
+              <button class="btn-action btn-view" title="Voir">👁️</button>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-commune">Ouagadougou</td>
+            <td><span class="td-badge">CRA-Centre</span></td>
+            <td>70 11 22 33</td>
+            <td>cra.centre@dgfomr.bf</td>
+            <td>BP 1234 Ouaga</td>
+            <td>12.364566</td>
+            <td>-1.533212</td>
+            <td><a href="#" style="color: var(--green-mid);">cra-centre.bf</a></td>
+            <td><div class="actions">
+              <button class="btn-action btn-edit" title="Modifier" onclick="openModal('edit')">✏️</button>
+              <button class="btn-action btn-delete" title="Supprimer" onclick="confirmDelete(this)">🗑️</button>
+              <button class="btn-action btn-view" title="Voir">👁️</button>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-commune">Bobo-Dioulasso</td>
+            <td><span class="td-badge">CRA-Hauts Bassins</span></td>
+            <td>20 97 02 12</td>
+            <td>hb@dgfomr.bf</td>
+            <td>BP 456 Bobo</td>
+            <td>11.177034</td>
+            <td>-4.297527</td>
+            <td><a href="#" style="color: var(--green-mid);">cra-hb.bf</a></td>
+            <td><div class="actions">
+              <button class="btn-action btn-edit" title="Modifier" onclick="openModal('edit')">✏️</button>
+              <button class="btn-action btn-delete" title="Supprimer" onclick="confirmDelete(this)">🗑️</button>
+              <button class="btn-action btn-view" title="Voir">👁️</button>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-commune">Koudougou</td>
+            <td><span class="td-badge">CRA-Centre-Ouest</span></td>
+            <td>25 44 03 10</td>
+            <td>co@dgfomr.bf</td>
+            <td>BP 789 Koudougou</td>
+            <td>12.253374</td>
+            <td>-2.363819</td>
+            <td><a href="#" style="color: var(--green-mid);">cra-co.bf</a></td>
+            <td><div class="actions">
+              <button class="btn-action btn-edit" title="Modifier" onclick="openModal('edit')">✏️</button>
+              <button class="btn-action btn-delete" title="Supprimer" onclick="confirmDelete(this)">🗑️</button>
+              <button class="btn-action btn-view" title="Voir">👁️</button>
+            </div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span>Affichage de 1 à 5 sur 5 entrées</span>
+      <div class="pagination">
+        <button class="page-btn">‹</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Nouveau Terrain</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Commune</label>
+        <input class="form-input" type="text" placeholder="Ex: Ouagadougou">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Propriétaire / Structure</label>
+        <input class="form-input" type="text" placeholder="Ex: CRA-Centre">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Téléphone</label>
+        <input class="form-input" type="tel" placeholder="Ex: 70 00 00 00">
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input class="form-input" type="email" placeholder="Ex: info@cra.bf">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Boîte postale</label>
+        <input class="form-input" type="text" placeholder="Ex: BP 001 Ouaga">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Site Web</label>
+        <input class="form-input" type="url" placeholder="Ex: https://cra.bf">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Longitude</label>
+        <input class="form-input" type="number" step="any" placeholder="Ex: 12.364566">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Latitude</label>
+        <input class="form-input" type="number" step="any" placeholder="Ex: -1.533212">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-save" onclick="saveEntry()">💾 Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="#">Copyright © 2019-2020 DGFOMR</a>. All rights reserved.
+</footer>
+
+<script>
+  // NAV DROPDOWNS
+  function toggleNav(id) {
+    const allDropdowns = document.querySelectorAll('.nav-dropdown');
+    const allBtns = document.querySelectorAll('.nav-btn');
+    const target = document.getElementById('dropdown-' + id);
+    const isOpen = target.classList.contains('open');
+
+    allDropdowns.forEach(d => d.classList.remove('open'));
+    allBtns.forEach(b => b.classList.remove('active'));
+
+    if (!isOpen) {
+      target.classList.add('open');
+      target.previousElementSibling.classList.add('active');
+    }
+  }
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.nav-item')) {
+      document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    }
+  });
+
+  // MODAL
+  function openModal(type) {
+    document.getElementById('modalTitle').textContent = type === 'edit' ? 'Modifier la Chambre Régionale' : 'Nouveau Terrain';
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function saveEntry() {
+    closeModal();
+    // toast
+    const t = document.createElement('div');
+    t.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#2D6A4F;color:white;padding:14px 20px;border-radius:12px;font-size:13px;font-weight:600;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.2);animation:toastIn 0.3s ease';
+    t.textContent = '✅ Enregistré avec succès';
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2800);
+  }
+
+  function confirmDelete(btn) {
+    const row = btn.closest('tr');
+    const commune = row.querySelector('.td-commune').textContent;
+    if (confirm(`Supprimer la chambre de "${commune}" ?`)) {
+      row.style.transition = 'all 0.3s';
+      row.style.opacity = '0';
+      row.style.transform = 'translateX(20px)';
+      setTimeout(() => row.remove(), 300);
+    }
+  }
+
+  // SEARCH
+  function filterTable() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('#tableBody tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+
+  // CSS for toast
+  const style = document.createElement('style');
+  style.textContent = '@keyframes toastIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }';
+  document.head.appendChild(style);
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NWAR COMPANY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="root" style="width: 1126px; max-width: 100%; margin: 0 auto; text-align: center; border-inline: 1px solid var(--border); min-height: 100svh; display: flex; flex-direction: column; box-sizing: border-box;">
+<nav class="navbar" id="navbar"><a class="nav-logo" href="/" data-discover="true">NWAR</a><ul class="nav-links"><li><a href="/about" data-discover="true">À propos</a></li><li><a href="/services" data-discover="true">Services</a></li><li><a href="/portfolio" data-discover="true">Portfolio</a></li><li><a href="/api-bank" data-discover="true">API Bank</a></li><li><a href="/blog" data-discover="true">Blog</a></li><li><a class="nav-auth" title="Connexion" href="/login" data-discover="true">🔐</a></li></ul><button class="theme-toggle" title="Toggle theme">☀️</button><button class="nav-toggle" aria-label="Menu">☰</button></nav><div class="collaborate-page"><section id="cta" class="cta"><div class="cta-bg"></div><div class="cta-content"><span class="cta-sup reveal visible">Travaillons ensemble</span><h2 class="cta-title reveal reveal-delay-1 visible">PRÊT À<br><span class="outline">CONSTRUIRE</span><br>QUELQUE CHOSE?</h2><p class="cta-subtitle reveal reveal-delay-2 visible">Stage, mission freelance, partenariat B2B ou projet full stack — je suis disponible et motivé pour contribuer à des projets impactants.</p><div class="cta-actions reveal reveal-delay-3 visible"><a class="btn-primary" href="/contact" data-discover="true"><span>📧 Envoyer un e-mail</span></a></div></div></section></div><footer><div class="footer-main-bar"><div class="fmb-group"><span class="fmb-name">PANDARE Franck Baudouin</span><span class="fmb-sep">|</span><span class="fmb-title">Développeur Full Stack &amp; Designer Graphique</span><span class="fmb-sep">|</span><span class="fmb-loc">Ouagadougou, Burkina Faso</span><span class="fmb-sep">|</span><span class="fmb-phone">+226 62 73 72 22 / 66 77 23 24</span></div></div><div class="footer-bottom"><p class="footer-copy">© 2025–2026 <strong>NWAR COMPANY</strong> · byACE · Tous droits réservés.</p></div></footer>
+    </div>
+    <script src="script.js"></script>
+    <script>
+      // Automatically handle links
+      document.addEventListener('click', (e) => {
+        let a = e.target.closest('a');
+        if (a && a.getAttribute('href') && a.getAttribute('href').startsWith('/')) {
+            let p = a.getAttribute('href');
+            if (p === '/') {
+                a.href = 'index.html';
+            } else {
+                a.href = p.substring(1) + '.html';
+            }
+        }
+      });
+      
+      // Theme toggle generic logic
+      const themeBtn = document.querySelector(".theme-toggle");
+      const htmlEl = document.documentElement;
+      if (themeBtn) {
+          let isDark = true;
+          themeBtn.addEventListener("click", () => {
+              isDark = !isDark;
+              htmlEl.setAttribute("data-theme", isDark ? "dark" : "light");
+              themeBtn.textContent = isDark ? "☀️" : "🌙";
+          });
+      }
+
+      // Scroll logic for navbar
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+          if (navbar) {
+              navbar.classList.toggle("scrolled", window.scrollY > 60);
+          }
+      });
+    </script>
+</body>
+</html>

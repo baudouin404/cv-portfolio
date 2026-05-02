@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NWAR COMPANY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="root" style="width: 1126px; max-width: 100%; margin: 0 auto; text-align: center; border-inline: 1px solid var(--border); min-height: 100svh; display: flex; flex-direction: column; box-sizing: border-box;">
+<nav class="navbar" id="navbar"><a class="nav-logo" href="/" data-discover="true">NWAR</a><ul class="nav-links"><li><a href="/about" data-discover="true">À propos</a></li><li><a href="/services" data-discover="true">Services</a></li><li><a href="/portfolio" data-discover="true">Portfolio</a></li><li><a href="/api-bank" data-discover="true">API Bank</a></li><li><a href="/blog" data-discover="true">Blog</a></li><li><a class="nav-auth" title="Connexion" href="/login" data-discover="true">🔐</a></li></ul><button class="theme-toggle" title="Toggle theme">☀️</button><button class="nav-toggle" aria-label="Menu">☰</button></nav><div class="api-bank-container premium-page-container"><section class="api-bank-hero"><div class="section-label">Service API</div><h1 class="premium-hero-title">API Bank</h1><p>Découvrez notre catégorie d'APIs et leur documentation</p><div class="search-bar-container" style="margin: 40px auto 0px; max-width: 600px;"><input class="api-search-input" placeholder="Rechercher une API..." type="text" value=""></div></section><section class="api-concept-section"><div class="concept-grid"><div class="concept-card"><h3>Accélération</h3><p>Plus besoin de réinventer la roue. Intégrez des briques technologiques robustes en quelques minutes.</p></div><div class="concept-card"><h3>Fiabilité</h3><p>Des services testés, sécurisés et maintenus par un expert pour garantir la stabilité de vos apps.</p></div><div class="concept-card"><h3>Scalabilité</h3><p>Nos APIs sont conçues pour supporter la montée en charge de vos projets les plus ambitieux.</p></div></div><div class="concept-presentation"><div class="cp-text"><h2>Pourquoi une "API Bank" ?</h2><p>L'API Bank est née d'un constat simple : la plupart des applications modernes partagent des fonctionnalités communes (authentification, notifications, paiements, gestion de données). Au lieu de recoder ces briques à chaque projet, l'API Bank centralise des micro-services performants que vous pouvez "louer" via une clé API unique.</p><div class="cp-stats"><div class="cp-stat"><strong>99.9%</strong><span>Uptime</span></div><div class="cp-stat"><strong>&lt; 50ms</strong><span>Latence</span></div><div class="cp-stat"><strong>256-bit</strong><span>Cryptage</span></div></div></div><div class="cp-visual"><div class="visual-code-window"><div class="window-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div><pre>const res = await fetch('api.fbaudouin.dev/v1/auth', {
+  headers: {
+    'X-API-Key': 'VOTRE_CLÉ_ICI'
+  }
+});</pre></div></div></div></section><div class="api-listing-title" style="padding: 0px 5vw; margin-top: 50px;"><h2 style="font-family: Syne; font-size: 32px; color: var(--white);">Catalogue d'APIs</h2><p style="color: var(--muted); margin-top: 10px;">Explorez nos solutions prêtes à l'emploi</p></div><div class="api-grid"><div class="state-container"><p></p></div></div><section class="keys-section"><div class="keys-section-header"><h2>Besoin d'une clé API?</h2><p>Inscrivez-vous pour accéder au tableau de bord</p></div><div class="how-to-banner" style="display: flex; flex-direction: column; gap: 30px;"><div class="steps-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;"><div class="step-card" style="padding: 30px; background: var(--card); border: 1px solid var(--border);"><span style="font-size: 32px; display: block; margin-bottom: 15px;">01</span><h4>Créer un compte</h4><p style="font-size: 13px; color: var(--muted); margin-top: 10px;">Inscrivez-vous pour accéder au tableau de bord</p></div><div class="step-card" style="padding: 30px; background: var(--card); border: 1px solid var(--border);"><span style="font-size: 32px; display: block; margin-bottom: 15px;">02</span><h4>Générer une clé</h4><p style="font-size: 13px; color: var(--muted); margin-top: 10px;">Créez une clé API depuis votre tableau de bord</p></div><div class="step-card" style="padding: 30px; background: var(--card); border: 1px solid var(--border);"><span style="font-size: 32px; display: block; margin-bottom: 15px;">03</span><h4>Intégrer</h4><p style="font-size: 13px; color: var(--muted); margin-top: 10px;">Utilisez la clé dans vos requêtes API</p></div></div><div style="text-align: center; margin-top: 20px;"><a href="/login" class="btn-primary"><span>Générer une clé 🔑</span></a></div></div></section></div><footer><div class="footer-main-bar"><div class="fmb-group"><span class="fmb-name">PANDARE Franck Baudouin</span><span class="fmb-sep">|</span><span class="fmb-title">Développeur Full Stack &amp; Designer Graphique</span><span class="fmb-sep">|</span><span class="fmb-loc">Ouagadougou, Burkina Faso</span><span class="fmb-sep">|</span><span class="fmb-phone">+226 62 73 72 22 / 66 77 23 24</span></div></div><div class="footer-bottom"><p class="footer-copy">© 2025–2026 <strong>NWAR COMPANY</strong> · byACE · Tous droits réservés.</p></div></footer>
+    </div>
+    <script src="script.js"></script>
+    <script>
+      // Automatically handle links
+      document.addEventListener('click', (e) => {
+        let a = e.target.closest('a');
+        if (a && a.getAttribute('href') && a.getAttribute('href').startsWith('/')) {
+            let p = a.getAttribute('href');
+            if (p === '/') {
+                a.href = 'index.html';
+            } else {
+                a.href = p.substring(1) + '.html';
+            }
+        }
+      });
+      
+      // Theme toggle generic logic
+      const themeBtn = document.querySelector(".theme-toggle");
+      const htmlEl = document.documentElement;
+      if (themeBtn) {
+          let isDark = true;
+          themeBtn.addEventListener("click", () => {
+              isDark = !isDark;
+              htmlEl.setAttribute("data-theme", isDark ? "dark" : "light");
+              themeBtn.textContent = isDark ? "☀️" : "🌙";
+          });
+      }
+
+      // Scroll logic for navbar
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+          if (navbar) {
+              navbar.classList.toggle("scrolled", window.scrollY > 60);
+          }
+      });
+    </script>
+</body>
+</html>
