@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Responsive Design</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .info {
+        background: #e3f2fd;
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 30px;
+        font-size: 14px;
+      }
+
+      /* Test Grid - 3 colonnes par défaut (Desktop) */
+      .test-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 40px;
+      }
+
+      .grid-item {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px 20px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 120px;
+      }
+
+      /* Tablette - 2 colonnes */
+      @media (max-width: 1024px) and (min-width: 601px) {
+        .test-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 14px;
+        }
+        .grid-item::after {
+          content: " (Tablette: 2 col)";
+        }
+      }
+
+      /* Mobile - 2 colonnes aussi */
+      @media (max-width: 600px) {
+        .test-grid {
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 10px !important;
+        }
+        .grid-item::after {
+          content: " (Mobile: 2 col)";
+        }
+      }
+
+      .nav-test {
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 40px;
+      }
+
+      .nav-container {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+
+      .nav-btn {
+        flex: 1;
+        padding: 12px 16px;
+        border: none;
+        background: #f9f9f9;
+        cursor: pointer;
+        text-align: center;
+        font-size: 14px;
+        border-right: 1px solid #ddd;
+        transition: all 0.2s;
+      }
+
+      .nav-btn:last-child {
+        border-right: none;
+      }
+
+      .nav-btn:hover {
+        background: #667eea;
+        color: white;
+      }
+
+      .nav-btn.active {
+        background: #667eea;
+        color: white;
+      }
+
+      @media (max-width: 600px) {
+        .nav-container {
+          flex-wrap: wrap;
+        }
+
+        .nav-btn {
+          flex: 1 1 50%;
+          border-right: 1px solid #ddd;
+          border-bottom: 1px solid #ddd;
+        }
+
+        .nav-btn:nth-child(2n) {
+          border-right: none;
+        }
+
+        .nav-btn:nth-child(n + 3) {
+          border-bottom: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🧪 Test Responsive Design</h1>
+
+      <div class="info">
+        <strong>Instructions :</strong> Redimensionnez votre navigateur pour
+        voir les changements. <br />Desktop: 3 colonnes | Tablette (601-1024px):
+        2 colonnes | Mobile (&lt;600px): 2 colonnes
+      </div>
+
+      <h2>Portfolio Grid Test</h2>
+      <div class="test-grid">
+        <div class="grid-item">Item 1</div>
+        <div class="grid-item">Item 2</div>
+        <div class="grid-item">Item 3</div>
+        <div class="grid-item">Item 4</div>
+        <div class="grid-item">Item 5</div>
+        <div class="grid-item">Item 6</div>
+      </div>
+
+      <h2>Navigation Test</h2>
+      <div class="nav-container">
+        <button class="nav-btn">📋 CV</button>
+        <button class="nav-btn active">🎨 Portfolio</button>
+      </div>
+
+      <p style="margin-top: 20px; color: #666; font-size: 12px">
+        Cette page teste les media queries CSS. En mobile (&lt;600px), vous
+        devriez voir 2 colonnes au lieu de 3.
+      </p>
+    </div>
+  </body>
+</html>

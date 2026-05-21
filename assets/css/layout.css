@@ -202,6 +202,53 @@ body {
 }
 
 /* ─────────────────────────────────────────
+   MOBILE NAVIGATION FIX
+───────────────────────────────────────── */
+@media (max-width: 600px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 48px;
+    padding-bottom: 16px;
+  }
+
+  .topbar-right {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .page-switcher {
+    flex-wrap: wrap;
+    gap: 0;
+    width: 100%;
+    border-radius: 8px;
+    overflow: visible;
+  }
+
+  .switcher-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 16px;
+    font-size: 11px;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .switcher-sep {
+    height: 1px;
+    width: 100%;
+    margin: 0;
+  }
+
+  .theme-toggle {
+    border-radius: 6px;
+  }
+}
+
+/* ─────────────────────────────────────────
  HERO
 ───────────────────────────────────────── */
 .hero {
